@@ -1,0 +1,48 @@
+import numpy as np
+
+# Original Data List: temps_celsius = [15, 18, 21, 20, 16, 19, 22]
+# Convert the list to a NumPy array
+
+weekly_temp_celsius_1 = np.array([15, 18, 21, 20, 16, 19, 22])
+
+# Reshape the array to be in columns vector (7 rows, 1 column)
+weekly_temp_celsius = weekly_temp_celsius_1.reshape(7, 1)
+
+# Order the temperatures from lowest to highest
+weekly_temp_celsius.sort(axis=0)
+
+# Print the ordered temperatures 
+print(weekly_temp_celsius)
+
+# Calculate the max, min, and mean temperatures for weekly_temp_celsius
+max_temp = weekly_temp_celsius.max()
+min_temp = weekly_temp_celsius.min()
+mean_temp = weekly_temp_celsius.mean()
+
+# Print the max, min, and mean temperatures
+print(f"Max temperature (C): {max_temp}")
+print(f"Min temperature (C): {min_temp}")
+print(f"Mean temperature (C): {mean_temp}")
+
+# Convert weekly_temp_celsius to Fahrenheit
+
+weekly_temp_fahrenheit = (weekly_temp_celsius * 9/5) + 32
+
+# Order the Fahrenheit temperatures from lowest to highest
+
+weekly_temp_fahrenheit.sort(axis=0)
+
+# Print the Fahrenheit temperatures
+
+print("These are the weekly temperatures in fahrenheit:") 
+print(weekly_temp_fahrenheit)
+
+# Find the temperatures that are greater than 20 degrees Celsius
+more_than_20_celsius = (weekly_temp_celsius > 20)
+
+# correct: store the count in a variable (or use .sum())
+count_above_20 = int(np.count_nonzero(more_than_20_celsius))  # or more_than_20_celsius.sum()
+
+print(f"{count_above_20} day(s) above 20°C")
+print("These are the weekly temperatures above 20°C:",
+      weekly_temp_celsius[more_than_20_celsius].flatten())
